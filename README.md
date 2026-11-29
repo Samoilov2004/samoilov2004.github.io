@@ -1,18 +1,51 @@
-# samoilov2004.github.io
+# Mikhail Samoilov · Portfolio
 
-Static one-page personal site for GitHub Pages. The current version uses a warm paper surface, handwritten typography, a high-resolution restoration of the selected cat/window scene, and a compact editorial layout.
+Компактный персональный сайт в графитовой палитре: About, технологии, опыт, образование и контакты. Оформление основано на предоставленном референсе, имя и биография обновлены по данным Михаила. Демонстрационные проекты, публикации и исследовательские интересы удалены.
 
-## Structure
+Адрес сайта: [samoilov2004.github.io](https://samoilov2004.github.io/).
 
-- `index.html` — semantic one-page content and anchor navigation
-- `css/site.css` — paper visual system and responsive desktop/tablet/mobile layout
-- `js/site.js` — section reveals and active navigation state
-- `assets/illustrations/` — the 4K cat scene plus transparent supporting drawings
-- `assets/fonts/` — self-hosted Kalam and Patrick Hand
-- `assets/icons/` — Iconoir interface symbols and official profile marks
-- `assets/badges/` and `assets/logos/` — technology and education marks
-- `design/` — final browser captures and reference comparison boards
-- `legacy/minimal-dark-2026-08-23/` — the previous minimal dark version, preserved intact
-- `legacy/cat-window-looking-at-camera-2026-08-23/` — the previous cat/window hero pose in original and 4K formats
+## Запуск
 
-There is no framework, package manager, build step, or runtime dependency. Open `index.html` directly or serve the repository root with any static file server.
+Нужен Node.js 20+. Внешних npm-зависимостей нет.
+
+```sh
+npm run dev
+```
+
+Открыть http://127.0.0.1:4321. Если сервер уже работает, после правок достаточно выполнить `npm run build` и обновить страницу.
+
+```sh
+npm run build    # генерирует index.html в корне и чистую папку dist/
+npm run preview  # запускает сервер готовой сборки
+```
+
+Другой порт: `PORT=4322 npm run dev`.
+
+## Исходники
+
+- `data/portfolio.mjs` — имя, описание, контакты, технологии, опыт и образование.
+- `scripts/build.mjs` — шаблон и статическая сборка; сайт работает без клиентского рендера.
+- `css/site.css` — оформление, адаптивность и reduced-motion.
+- `js/site.js` — мобильное меню, активная навигация и закрытие меню Email / More по Escape, клику снаружи и уходу фокуса. Адреса и дополнительные профили доступны через нативный `<details>` без JavaScript.
+- `images/avachinsky.webp` — фотография Авачинской сопки Михаила, обработанная через imagegen под графитовую палитру. Оригинал, обработанный PNG и точный промпт сохранены в `reference/photography/`. Подпись с местом и авторством задаётся в данных и выводится поверх нижнего градиента.
+- `assets/fonts/` — локальный Inter с OFL-лицензией.
+- `assets/logos/` — логотипы вузов из прежнего сайта; атомный знак МИФИ выделен из исходного SVG для маленького размера.
+- `assets/icons/`, `assets/brands/` — Lucide и Simple Icons с лицензиями.
+- `assets/badges/` — 12 иконок из предыдущего сайта, Java из Devicon и YTsaurus из официального UI; источники и лицензии сохранены рядом.
+- `index.html` — сгенерированная страница, вручную не редактировать.
+- `reference/` — локальные исходники, оригиналы фотографии, личный черновик и резервные CV; вся папка исключена из Git и не копируется в `dist/`.
+- `design-qa.md` — результаты проверки оформления и взаимодействий.
+
+Опыт расположен от последнего места к предыдущему: VK / ML Engineer / Recommender Systems, затем Yandex / Data Scientist / Trust & Safety. Даты перенесены из запроса пользователя. Бакалавриат представлен одной записью с двумя последовательными учреждениями: MIPT / Biophysics и ROSBIOTECH / Artificial Intelligence & Software Engineering. Магистратура MEPhI — отдельная запись: Chemoinformatics & Computational Methods. Дополнительное описание QSAR убрано по просьбе Михаила.
+
+Вместо LinkedIn используется Telegram `@samoilov_ma`. Email открывает два адреса: `samoilov.m1@yandex.ru` (RU) и `kryiska9@gmail.com` (International), одинаково в hero и футере. Адреса и подписи задаются в `contacts[].addresses`.
+
+Кнопка CV и публичная копия PDF удалены. Вместо неё меню More: Kaggle `samoilovmikhail`, LeetCode `Cro-Magnon`, затем Google Scholar `aFTmSyYAAAAJ`. Ссылки открывают профили в новой вкладке; это указано в подсказке и доступном названии. Google Scholar использует короткий URL с `user` и `hl`, без дополнительных параметров исходной ссылки. Все три профиля проверены переходом из меню. Пункты задаются в `contacts[].links`, `footer: false` оставляет это меню только в hero. На ширине до 1100 px кнопки выстроены в сетку 2×2; одновременно открыто только одно меню контактов.
+
+Технологии разделены на три группы с небольшими подписями: Languages & Engineering (Python, Java, SQL, Docker, Git, Linux), Machine Learning (PyTorch, CatBoost, scikit-learn, Optuna, MLflow) и Data & Pipelines (YTsaurus, Spark, Kafka, ClickHouse, Airflow). Подписи и ряды бейджей выровнены по правому краю. Всего 16 технологий; группы и порядок задаются в `toolGroups[].tools`. На узких экранах бейджи переносятся внутри своей группы, сохраняя правое выравнивание. У каждой работы отдельный отрезок с двумя датированными точками; шкала идёт от текущего момента сверху к началу работы снизу. Для публичной версии `noindex` отключён.
+
+## GitHub Pages
+
+GitHub Pages публикует корень ветки `main` в режиме `legacy`, HTTPS включён. Перед коммитом выполнить `npm run build`, включив сгенерированную страницу в коммит. Отправка коммита в `origin/main` запускает публикацию Pages.
+
+`dist/` — чистый артефакт для возможной публикации через Actions; текущая конфигурация использует корень ветки. `reference/`, `.qa/`, `dist/` и локальные зависимости исключены из Git.

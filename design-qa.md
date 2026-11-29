@@ -1,92 +1,119 @@
-# Design QA
-
-## Visual truth and evidence
-
-- Primary hero reference: `/Users/samoilov2004/Downloads/ChatGPT Image 23 авг. 2026 г., 03_52_41.png` — 1487 × 1058
-- Section reference: `/Users/samoilov2004/Downloads/ChatGPT Image 23 авг. 2026 г., 04_00_21.png` — 1024 × 1536
-- Sleeping-cat pose reference: `/Users/samoilov2004/Desktop/Screenshot 2026-08-23 at 05.13.18.png` — 1592 × 1018
-- Final hero capture: `design/implementation-paper-hero.png`
-- Final 1024 px viewport: `design/implementation-paper-1024-viewport.png`
-- Final section captures: `design/implementation-paper-work.png`, `design/implementation-paper-education.png`, `design/implementation-paper-tech.png`, `design/implementation-paper-contacts.png`
-- Final tablet capture: `design/implementation-paper-tablet.png`
-- Final mobile captures: `design/implementation-paper-mobile.png`, `design/implementation-paper-mobile-work.png`, `design/implementation-paper-mobile-tech.png`, `design/implementation-paper-mobile-contact.png`
-- Side-by-side hero comparison: `design/qa-paper-hero-comparison.png`
-- Section comparison board: `design/qa-paper-sections-comparison.jpg`
-- Revision hero capture: `design/qa-hero-revision.jpg`
-- Revision side-by-side comparison: `design/qa-comparison-revision.png`
-- Sleeping-cat revision captures: `design/qa-hero-sleeping-revision.jpg`, `design/qa-cat-sleeping-focus.jpg`
-- Education alignment capture: `design/qa-education-alignment-revision.jpg`
-- Technology 6 × 6 capture: `design/qa-tech-6x6-revision.jpg`
-- Sleeping-cat focused comparison: `design/qa-cat-pose-comparison.png`
-
-The hero comparison normalizes the source and browser capture to the same pixel frame without cropping. The section board compares the complete structural reference against four real rendered section states.
-
-## Fidelity review
-
-- Layout: the hero keeps the reference composition and scale — identity and contacts on the left, the night-window scene on the right, followed by `Work → Education → Open Source → Technologies → Contacts`. The removed `What I do` block leaves no excess gap.
-- Typography: self-hosted Kalam is used for display text and Patrick Hand for navigation/body copy. Both fonts reached `document.fonts.status = loaded` in the browser.
-- Color and surfaces: the implementation maps the approved paper, navy-ink, and orange tokens directly. Surfaces use thin rules, almost no rounding, no gradients, no shadows, and no generic floating UI cards.
-- Imagery: the active cat/window scene is a 2658 × 2364 high-resolution master for 4K displays. The cat now matches the supplied sleeping pose — curled body, closed eyes, and head on its paws — while the established skyline, plant, palette, and editorial rendering remain consistent. The previous looking-at-camera hero is recoverable from `legacy/cat-window-looking-at-camera-2026-08-23/`. Books, plane, and moon use background-free PNGs so no pale rectangles show against the paper.
-- Icons: interface symbols use local Iconoir SVG files. Technologies, profiles, and schools use local official SVG marks, including the supplied and whitespace-trimmed MEPhI vector; no emoji, inline SVG, CSS illustration, or placeholder art is present.
-- Content: MEPhI replaces HSE for 2026–2028, the open-source statement is neutral, LinkedIn replaces email in the three-link hero row, six profile/contact links remain in Contacts, and 36 technology pins are grouped into six named categories.
-
-## Responsive and interaction checks
-
-- 1487 × 1058: hero aligned to the source; single-line name; cat and note fully visible; no horizontal overflow.
-- 1024 × 1536: hero and editorial sections retain a balanced two-column rhythm; all raster assets load without layout stretching.
-- 768 × 1024: navigation remains usable and the hero keeps the intended compact side-by-side composition.
-- 390 × 844: desktop navigation is hidden; name, details, GitHub/Telegram/LinkedIn links, and the sleeping-cat scene stack in the required order; each technology category becomes a balanced 3 × 2 grid; no horizontal overflow.
-- Wide desktop: the content remains bounded by the 1320 px editorial canvas rather than producing an empty expanding layout.
-- All five anchor links update the hash and active menu state correctly. The final section is selected when the page reaches the bottom.
-- GitHub, Telegram, Kaggle, LeetCode, and LinkedIn links use `_blank` with `noreferrer`; email uses `mailto:`.
-- Skip-link is present and targets a programmatically focusable `main` element. All links have visible focus outlines.
-- `prefers-reduced-motion` disables smooth scrolling and effectively removes transitions/animations; reveal content remains visible.
-- Browser console: zero warnings and zero errors.
-- Local image audit: 47 rendered images, zero failed loads. Both self-hosted fonts report loaded. No horizontal overflow at desktop, tablet, or mobile checkpoints.
-
-## Comparison passes and fixes
-
-### Pass 1 — hero proportions
-
-- Finding: the name wrapped to two lines and the window sat too low relative to the source.
-- Fix: restored the source-like single-line scale and independently aligned text and art without affecting reveal animation.
-
-### Pass 2 — raster sizing
-
-- Finding: width-constrained books, plane, and moon retained their HTML height attributes, making Education and Contacts much taller than the reference.
-- Fix: applied intrinsic proportional scaling to all images. Education and Contacts now match the reference density and the contact strip returns to a compact desktop height.
-
-### Pass 3 — navigation state
-
-- Finding: intersection-ratio selection could leave the previous item active after an anchor jump.
-- Fix: active navigation now follows a stable scroll marker, updates immediately on click, and handles the bottom-of-page Contacts state.
-
-### Pass 4 — mobile cat note
-
-- Finding: the source note became hard to read when placed directly over the dark window at 390 px.
-- Fix: retained the exact source crop but moved it into the paper gap immediately above the window, keeping the annotation readable without obscuring the cat.
-
-### Pass 5 — 4K imagery and paper surfaces
-
-- Finding: the original 685 × 610 cat crop visibly softened on high-density displays, while the books, plane, and moon carried slightly different paper-colored rectangles.
-- Fix: replaced the hero source with a 2658 × 2366 restored master and switched the supporting drawings to alpha-transparent PNGs. The final 1487 × 1058 comparison confirms the hero still follows the approved reference composition.
-
-### Pass 6 — dense technology catalog
-
-- Finding: the 12-item flat list no longer reflected the fuller categorized badge system the user preferred.
-- Fix: restored 38 compact icon badges across six categories, preserving the warm editorial visual language and maintaining three columns at 390 px without overflow.
-
-### Pass 7 — education and contact revisions
-
-- Finding: the education path and profile set were outdated; the supplied MEPhI logo had large internal whitespace and appeared too small in the timeline.
-- Fix: replaced HSE with MEPhI / Machine Learning, trimmed only the SVG viewBox, added Kaggle, LeetCode, and LinkedIn, and verified the two-column mobile contact layout at 390 × 844.
-
-### Pass 8 — sleeping pose, education rhythm, and 6 × 6 technologies
-
-- Finding: the restored cat looked at the viewer instead of sleeping; the MEPhI row used a wider grid track than the other schools; technology groups had uneven counts and ragged final rows.
-- Fix: generated a non-destructive sleeping-pose edit from the active hero plus the supplied pose reference, archived the previous hero, moved all three education text blocks onto one shared start line, widened the MEPhI mark inside a uniform logo column, and reduced every technology category to exactly six pins. ONNX, Matplotlib, and Seaborn were removed.
-- Post-fix evidence: `design/qa-cat-pose-comparison.png` confirms the closed-eye curled pose; the browser measured all Education text blocks at the same x-coordinate; all six technology lists contain six items at desktop and form 3 × 2 grids at 390 px.
-
-## Final result
+# Design QA · 2026-11-29 · Contacts and university marks
 
 final result: passed
+
+## Publication preparation
+
+- GitHub Pages source verified as `main` / root, with HTTPS enforced. Publishing uses the repository's existing configuration.
+- Disabled `noindex` for the public version. Excluded all local reference material from Git, including CV backups, private drafts and photo originals.
+- Build, script syntax, generated output parity, local links/assets, accessible ID references and the removal of CV/legacy files pass publication checks.
+
+## Latest stack adjustment: right alignment and Optuna
+
+- Right-aligned the group headings and wrapping badge rows. Their right edges remain aligned at desktop, tablet and mobile widths.
+- Added Optuna between scikit-learn and MLflow. Restored its original SVG byte-for-byte from Git HEAD; CSS raises its blue mark's contrast for the dark theme. Total: 16 unique technologies.
+- Inspected desktop and mobile screenshots. Checked 320, 390, 768, 1024 and 1122 px for badge clipping and horizontal overflow; none found. Optuna loads correctly, all three right edges coincide, and the build/output checks pass.
+- Evidence: `.qa/right-tools-desktop.jpg`, `.qa/right-tools-mobile.jpg`, `.qa/right-tools-detail.jpg`, `.qa/right-tools-mobile-detail.jpg`.
+
+## Latest stack adjustment: three labeled groups
+
+- Grouped all existing badges into Languages & Engineering (6), Machine Learning (4), and Data & Pipelines (5), matching the agreed membership and order. No technologies or icon assets were replaced.
+- Added small group headings above wrapping badge lists. Each list is labeled by its heading; the main section title and existing palette remain in place.
+- Inspected desktop and mobile screenshots. Checked 320, 390, 768, 1024 and 1122 px: no clipped badge labels, missing images or horizontal overflow. No browser console warnings/errors.
+- Build, script syntax, all 15 unique badges, asset paths, accessible group IDs and `git diff --check` pass.
+- Evidence: `.qa/grouped-tools-desktop.jpg`, `.qa/grouped-tools-mobile.jpg`, `.qa/grouped-tools-detail.jpg`, `.qa/grouped-tools-mobile-detail.jpg`.
+
+## Latest education cleanup
+
+- Removed the optional QSAR/ML description and its unused template/CSS. MEPhI retains Chemoinformatics & Computational Methods.
+- Verified rendered education text and all 15 unchanged technology badges in their previous order. Build and `git diff --check` pass; no horizontal overflow.
+- Evidence: `.qa/education-concise.jpg`.
+
+## Latest education adjustment: study areas and QSAR
+
+- Retained MIPT / Biophysics. Added ROSBIOTECH / Artificial Intelligence & Software Engineering to the shared bachelor's card.
+- Updated MEPhI to Chemoinformatics & Computational Methods, with the supporting line: “QSAR modeling and machine learning for molecular property prediction.” This describes the study focus supplied by the user, without adding achievements or course claims.
+- Education descriptions are optional data fields. University marks align with the top of each text block; the bachelor's connector follows row height when text wraps.
+- Inspected desktop and mobile layouts at 1122 and 390 px; also checked 320 px for clipped text and horizontal overflow. All pass. Evidence: `.qa/education-programs-desktop.jpg`, `.qa/education-programs-mobile.jpg`, `.qa/education-programs-detail.jpg`.
+
+## Latest menu cleanup: full-row links
+
+- Removed the trailing external-link icons from all three profile rows and removed the unused CSS rule.
+- Each row remains one full-width anchor. Browser hit-testing confirmed that the empty right side of every row targets its link; no separate icon target is needed.
+- Inspected the rendered menu and rebuilt successfully. Evidence: `.qa/clean-profile-menu.jpg`.
+
+## Latest profile adjustment: verified destinations and Google Scholar
+
+- Clicked LeetCode and Kaggle in the actual More menu: both opened new tabs and loaded the expected public profiles (`Cro-Magnon` and `SAMOILOV MIKHAIL`). The reported broken-link behavior was not reproduced; URLs already matched the user's confirmed links.
+- Added Google Scholar last, using `https://scholar.google.com/citations?user=aFTmSyYAAAAJ&hl=ru`. Clicked it from the menu and confirmed the `Samoilov Mikhail` profile loads. Removed unnecessary parameters from the supplied long URL.
+- Added a blue Simple Icons Scholar mark, with source attribution and existing CC0 license. Added new-tab tooltips and accessible link names for all three profile links.
+- Inspected 1122 px desktop and 320 px mobile screenshots: all three rows fit within the viewport. Evidence: `.qa/verified-profile-links.jpg`, `.qa/verified-profile-links-mobile.jpg`.
+
+## Latest contact adjustment: More replaces CV
+
+- Removed the CV button, résumé navigation label, public PDF and `documents/` build input. Confirmed the preserved local PDF matches the removed public copy byte for byte; `reference/cv/` is ignored by Git and excluded from `dist/`.
+- More is a native disclosure containing the previous site's Kaggle and LeetCode URLs and colored SVG marks. Scholar is omitted because the saved profile draft says it has not been created. No placeholder destinations were added.
+- Email and More share dismissal behavior: Enter opens, Tab reaches links, Escape closes and restores summary focus, outside click and focus departure close the disclosure. Opening Email closes More; footer Email retains both addresses and its upward placement.
+- Four hero actions stay on one row above 1100 px and use two columns below that breakpoint. More aligns its panel to the right edge of the button. Checked 320, 390, 768, 1024, 1100, 1101 and 1122 px: no page overflow or clipped popovers.
+- Inspected desktop and mobile screenshots. No browser warnings/errors. Evidence: `.qa/more-profiles-desktop.jpg`, `.qa/more-profiles-mobile.jpg`, `.qa/more-profiles-detail.jpg`.
+
+## Latest copy adjustment: section labels and Yandex
+
+- Eyebrows now read Core stack / Career / Academic background; none repeats its section heading.
+- Added a short Yandex description covering spam/fraud detection, automated data labeling and production deployment, based on the previously saved CV. No internal metrics or unprovided results were added.
+- The description is optional per experience entry and comes from `data/portfolio.mjs`. A subtle rule separates it from the team name.
+- Inspected desktop and mobile screenshots: the text wraps naturally and the dated timeline extends with the card. Build, script syntax and `git diff --check` pass.
+- Evidence: `.qa/career-copy-desktop.jpg`, `.qa/career-copy-mobile.jpg`, `.qa/career-copy-detail.jpg`.
+
+## Latest visual adjustment: colored marks
+
+- VK is blue with a light letter cutout; the Yandex monogram uses muted coral red.
+- MEPhI and MIPT retain their blue hues, with brightness raised for dark cards. ROSBIOTECH uses the previous site's light-on-dark variant, preserving its green accent.
+- University monochrome/inversion filters removed. Saturation is softened consistently with the technology badges.
+- Inspected 1122 px desktop and 390 px mobile renders: marks remain visible, no broken images or horizontal overflow. Build and `git diff --check` pass.
+- Evidence: `.qa/colored-logos-desktop.jpg`, `.qa/colored-logos-mobile.jpg`, and `.qa/colored-logos-detail.jpg`.
+
+## Current revision
+
+- Replaced LinkedIn with Telegram `https://t.me/samoilov_ma` in both the hero and footer.
+- Email opens a compact native disclosure with two visible addresses: `samoilov.m1@yandex.ru` (RU) and `kryiska9@gmail.com` (International). Both are regular `mailto:` links; no form or backend is involved.
+- The same choice is available from the footer mail icon, opening upwards. Only one email disclosure stays open at a time.
+- Restored MEPhI, MIPT and ROSBIOTECH SVGs from the previous site. For MEPhI, extracted the original atom symbol for legibility at icon size; its vector paths are unchanged. Original SVGs and provenance remain in `assets/logos/`.
+- Education retains one master's card and one bachelor's card. MIPT and ROSBIOTECH have separate logo/name/date rows within the bachelor's card, joined by a subtle line.
+- Contact buttons use a deliberate 2×2 grid on tablet and mobile. Desktop retains one row.
+- Personal content, employment intervals, technology stack and photograph remain as approved in the preceding revision.
+
+## Visual evidence
+
+- `.qa/contacts-education-desktop.jpg`: final desktop, disclosure closed.
+- `.qa/contact-email-desktop.jpg`: final desktop with both email options visible.
+- `.qa/contacts-education-mobile.jpg`: final 390 px mobile view.
+- `.qa/contacts-education-tablet.jpg`: tablet layout and two-column contact buttons.
+- `.qa/contact-email-mobile.jpg`, `.qa/contact-email-footer-mobile.jpg`: 320 px email disclosure checks.
+
+Inspected desktop, tablet and mobile renders. University marks remain distinct, both bachelor's institutions fit with their dates, email addresses are readable and the popovers stay inside the viewport. No actionable P0/P1/P2 visual defects found.
+
+## Interaction checks
+
+- Enter opens the Email disclosure. Tab reaches RU, then International in order.
+- Escape closes the disclosure and returns focus to its summary.
+- Clicking outside closes it. Opening the footer choice closes the hero choice.
+- On a 320 px viewport, the hero email panel fits between x=14 and x=294; the footer panel fits between x=18 and x=298 and opens fully within the visible viewport.
+- Native details/summary keeps disclosure interaction and the mailto links available without custom rendering.
+- No email client was launched and no messages were sent; mailto destinations were verified in the rendered markup.
+
+## Build and layout checks
+
+- Viewports checked: 320, 375, 390, 768, 1024 and 1440 px. No horizontal overflow or broken images.
+- Fixed the tablet's initial 3+1 contact wrap to 2+2.
+- Browser console has no warnings or errors.
+- `npm run build`, JavaScript syntax checks and `git diff --check` pass.
+- Local asset paths, fragment links, unique IDs and `aria-controls` targets validated.
+- Both mailto addresses and Telegram appear in the two intended locations. LinkedIn is absent from generated HTML.
+- University SVGs parse successfully. Restored originals are byte-identical to their Git HEAD versions.
+
+## Limits
+
+- CV is absent from the current site and build; backup files remain local. `noindex` is disabled for publication.
+- Photo source/edit provenance is recorded in `reference/photography/README.md`.
+- Visual verification used Chromium/IAB. GitHub Pages settings remain unchanged; publication is performed by pushing the generated root site to `main`.
