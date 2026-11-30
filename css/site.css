@@ -79,13 +79,33 @@ h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.6px; font-weight: 600;
 .profile-option:hover, .profile-option:focus-visible { background: #343532; }
 .profile-mark { width: 20px; height: 20px; filter: saturate(.75); }
 .hero-figure { position: relative; margin: 0; overflow: hidden; border-radius: 12px; background: #252829; }
+.photo-trigger { display: block; cursor: zoom-in; border-radius: inherit; }
+.photo-trigger:focus-visible { outline-offset: -4px; }
+.photo-expand { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #ffffff30; border-radius: 6px; background: #151617b8; color: #eee; font-size: 11px; pointer-events: none; transition: background var(--transition); }
+.photo-expand .icon { width: 14px; height: 14px; }
+.photo-trigger:hover .photo-expand, .photo-trigger:focus-visible .photo-expand { background: #151617; }
 .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 453 / 255; object-fit: cover; object-position: 50% 46%; }
-.photo-caption { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 42px 16px 14px; background: linear-gradient(transparent, rgba(13, 15, 16, .86)); color: #f0eeea; }
+.photo-caption { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 42px 16px 14px; background: linear-gradient(transparent, rgba(13, 15, 16, .86)); color: #f0eeea; pointer-events: none; }
 .photo-title, .photo-location { display: block; }
 .photo-title { font-size: 12px; line-height: 1.4; font-weight: 600; }
 .photo-location { margin-top: 3px; font-size: 11px; line-height: 1.4; color: #d1cdc4; letter-spacing: .2px; }
 .photo-credit { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding-bottom: 1px; color: #e2dccf; font-size: 10px; }
 .photo-credit .icon { width: 13px; height: 13px; }
+
+/* The native modal provides keyboard focus containment and Escape dismissal. */
+html.photo-viewer-open { overflow: hidden; }
+.photo-dialog { padding: 0; margin: auto; width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); border: 1px solid #555650; border-radius: 12px; background: var(--background); color: var(--text); box-shadow: 0 24px 100px #0008; }
+.photo-dialog::backdrop { background: #080a0ce6; backdrop-filter: blur(6px); }
+.photo-close-form { position: absolute; top: 12px; right: 12px; z-index: 1; margin: 0; }
+.photo-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff40; border-radius: 50%; background: #151617d9; }
+.photo-close:hover { background: #30312f; border-color: var(--accent); }
+.photo-viewer-figure { margin: 0; }
+.photo-viewer-image { display: block; width: auto; height: auto; max-width: min(1100px, calc(100vw - 34px)); max-height: calc(100dvh - 142px); object-fit: contain; }
+.photo-viewer-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; padding: 16px 20px; }
+.photo-viewer-caption h2 { font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+.photo-viewer-caption p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+#photo-viewer-credit { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); }
+#photo-viewer-credit .icon { width: 15px; height: 15px; }
 
 /* Compact badges use the original site's logos and a focused RecSys stack. */
 .tools-section { display: grid; grid-template-columns: 30% 1fr; align-items: start; gap: 30px; padding: 20px 4px 27px; }

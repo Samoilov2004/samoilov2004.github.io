@@ -6,7 +6,16 @@ export const portfolio = {
     "last": "Samoilov"
   },
   "siteName": "samoilov2004.github.io",
+  "siteUrl": "https://samoilov2004.github.io/",
   "role": "Machine Learning Engineer",
+  "social": {
+    "role": "ML Engineer",
+    "description": "Recommender systems, Trust & Safety, and applied machine learning.",
+    "image": "images/social-card-v1.jpg",
+    "imageAlt": "Mikhail Samoilov — ML Engineer, with his photograph of Avachinsky volcano in Kamchatka",
+    "width": 1200,
+    "height": 630
+  },
   "introduction": "I build applied machine learning systems, with experience in Trust & Safety and a focus on recommender systems.",
   "hero": {
     "image": "images/avachinsky.webp",

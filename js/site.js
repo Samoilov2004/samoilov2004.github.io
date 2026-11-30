@@ -88,3 +88,26 @@ document.addEventListener('click', event => {
     if (!picker.contains(event.target)) picker.open = false;
   }
 });
+
+// Keep the direct image link as a fallback when modal dialogs are unavailable.
+const photoTrigger = document.querySelector('.photo-trigger');
+const photoViewer = document.querySelector('#photo-viewer');
+if (photoTrigger && photoViewer && typeof photoViewer.showModal === 'function') {
+  photoTrigger.setAttribute('aria-haspopup', 'dialog');
+  photoTrigger.setAttribute('aria-controls', photoViewer.id);
+  photoTrigger.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    photoViewer.showModal();
+    document.documentElement.classList.add('photo-viewer-open');
+  });
+  photoViewer.addEventListener('close', () => {
+    document.documentElement.classList.remove('photo-viewer-open');
+    photoTrigger.focus({ preventScroll: true });
+  });
+  photoViewer.addEventListener('click', event => {
+    if (event.target !== photoViewer) return;
+    const bounds = photoViewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) photoViewer.close();
+  });
+}

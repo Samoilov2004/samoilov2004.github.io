@@ -13,6 +13,7 @@ const icon = (name, cls = '') => {
 };
 const external = href => /^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
 const name = `${p.name.first} ${p.name.last}`;
+const socialTitle = `${name} — ${p.social.role}`;
 const brand = href => `<a class="brand" href="${href}" aria-label="${esc(p.siteName)} — home">${icon('code-xml')}<span>${esc(p.siteName)}</span></a>`;
 const contact = (c, cls = '', prefix = '', iconOnly = false) => {
   if (c.addresses || c.links) {
@@ -35,6 +36,16 @@ const head = (title, prefix = '', description = p.introduction) => `<!doctype ht
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(description)}"><meta name="theme-color" content="#151617">
+<link rel="canonical" href="${esc(p.siteUrl)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${esc(p.siteUrl)}">
+<meta property="og:site_name" content="${esc(p.siteName)}"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="${esc(socialTitle)}"><meta property="og:description" content="${esc(p.social.description)}">
+<meta property="og:image" content="${esc(new URL(p.social.image, p.siteUrl).href)}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="${p.social.width}"><meta property="og:image:height" content="${p.social.height}">
+<meta property="og:image:alt" content="${esc(p.social.imageAlt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(socialTitle)}">
+<meta name="twitter:description" content="${esc(p.social.description)}"><meta name="twitter:image" content="${esc(new URL(p.social.image, p.siteUrl).href)}">
+<meta name="twitter:image:alt" content="${esc(p.social.imageAlt)}">
 ${p.noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <title>${esc(title)}</title><link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${prefix}assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -72,7 +83,10 @@ const home = `${head(`${name} — ${p.role}`)}
       <nav class="hero-links" aria-label="Profiles and contact">${p.contacts.map((c, i) => contact(c, `button ${i === 0 ? 'button-primary' : ''}`)).join('')}</nav>
     </div>
     <figure class="hero-figure">
-      <img class="hero-photo" src="${esc(p.hero.image)}" width="${p.hero.width}" height="${p.hero.height}" alt="${esc(p.hero.alt)}" fetchpriority="high">
+      <a class="photo-trigger" href="${esc(p.hero.image)}" aria-label="View full photo of ${esc(p.hero.title)}">
+        <img class="hero-photo" src="${esc(p.hero.image)}" width="${p.hero.width}" height="${p.hero.height}" alt="${esc(p.hero.alt)}" fetchpriority="high">
+        <span class="photo-expand" aria-hidden="true">${icon('expand')}<span>View photo</span></span>
+      </a>
       <figcaption class="photo-caption"><div><span class="photo-title">${esc(p.hero.title)}</span><span class="photo-location">${esc(p.hero.location)}</span></div><span class="photo-credit">${icon('image')}${esc(p.hero.credit)}</span></figcaption>
     </figure>
   </section>
@@ -84,6 +98,13 @@ const home = `${head(`${name} — ${p.role}`)}
     <section class="education divided-column" id="education" aria-labelledby="education-title">${heading('Academic background', 'Education', 'education-title')}<div class="education-list">${p.education.map(education).join('')}</div></section>
   </div>
 </main>${footer()}
+<dialog class="photo-dialog" id="photo-viewer" aria-labelledby="photo-viewer-title" aria-describedby="photo-viewer-credit">
+  <form method="dialog" class="photo-close-form"><button class="photo-close" aria-label="Close photo" autofocus>${icon('x')}</button></form>
+  <figure class="photo-viewer-figure">
+    <img class="photo-viewer-image" src="${esc(p.hero.image)}" width="${p.hero.width}" height="${p.hero.height}" alt="${esc(p.hero.alt)}" loading="lazy">
+    <figcaption class="photo-viewer-caption"><div><h2 id="photo-viewer-title">${esc(p.hero.title)}</h2><p>${esc(p.hero.location)}</p></div><p id="photo-viewer-credit">${icon('image')}Photo by ${esc(name)}</p></figcaption>
+  </figure>
+</dialog>
 </body></html>`;
 
 writeFileSync(`${root}index.html`, home);

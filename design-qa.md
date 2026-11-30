@@ -117,3 +117,9 @@ Inspected desktop, tablet and mobile renders. University marks remain distinct, 
 - CV is absent from the current site and build; backup files remain local. `noindex` is disabled for publication.
 - Photo source/edit provenance is recorded in `reference/photography/README.md`.
 - Visual verification used Chromium/IAB. GitHub Pages settings remain unchanged; publication is performed by pushing the generated root site to `main`.
+
+## Дополнение 30.11.2026 — обложка ссылки и просмотр фото
+
+Обложка 1200 × 630 продолжает графитовую палитру сайта: крупное имя слева, профессия и RecSys / Trust & Safety, справа авторская фотография Авачинской сопки. В локальном макете Telegram она показана вместе с названием и коротким описанием сайта. Макет не обещает идентичный вид во всех клиентах.
+
+Кликабельность фотографии обозначена небольшой плашкой View photo. Полный кадр открывается поверх затемнённой страницы; название места и авторство вынесены под снимок. Проверены desktop 1280 × 900 и mobile 390 × 844, Escape, Enter, крестик, клик по фону и возврат фокуса. Кадр не обрезан, подпись помещается, фон недоступен для взаимодействия до закрытия диалога. В заголовке превью и на обложке согласовано короткое название `ML Engineer`.
