@@ -41,6 +41,7 @@ h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.6px; font-weight: 600;
 .header-inner { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-inline: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 16px; white-space: nowrap; min-height: 44px; font-size: 17px; font-weight: 600; letter-spacing: -.35px; }
 .brand > .icon { width: 28px; height: 28px; stroke-width: 1.8; }
+.brand-mark { display: block; flex: 0 0 auto; width: 28px; height: 28px; object-fit: contain; border-radius: 5px; }
 .site-nav { display: flex; align-items: center; gap: 36px; }
 .site-nav a { position: relative; display: flex; align-items: center; min-height: 44px; font-size: 13px; }
 .site-nav a:hover { color: var(--accent); }
@@ -91,9 +92,6 @@ h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.6px; font-weight: 600;
 .hero-figure { position: relative; margin: 0; overflow: hidden; border-radius: 12px; background: #252829; }
 .photo-trigger { display: block; cursor: zoom-in; border-radius: inherit; }
 .photo-trigger:focus-visible { outline-offset: -4px; }
-.photo-expand { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #ffffff30; border-radius: 6px; background: #151617b8; color: #eee; font-size: 11px; pointer-events: none; transition: background var(--transition); }
-.photo-expand .icon { width: 14px; height: 14px; }
-.photo-trigger:hover .photo-expand, .photo-trigger:focus-visible .photo-expand { background: #151617; }
 .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 453 / 255; object-fit: cover; object-position: 50% 46%; }
 .photo-caption { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 42px 16px 14px; background: linear-gradient(transparent, rgba(13, 15, 16, .86)); color: #f0eeea; pointer-events: none; }
 .photo-title, .photo-location { display: block; }
@@ -216,7 +214,7 @@ html.photo-viewer-open { overflow: hidden; }
   .shell { width: calc(100% - 48px); }
   .header-inner { padding-inline: 0; }
   .brand { font-size: 13px; gap: 10px; }
-  .brand > .icon { width: 24px; height: 24px; }
+  .brand > .icon, .brand-mark { width: 24px; height: 24px; }
   .site-nav { gap: 20px; }
   .site-nav a { font-size: 12px; }
   .hero { padding-left: 0; gap: 24px; }

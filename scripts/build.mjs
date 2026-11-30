@@ -14,7 +14,7 @@ const icon = (name, cls = '') => {
 const external = href => /^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
 const name = `${p.name.first} ${p.name.last}`;
 const socialTitle = `${name} — ${p.social.role}`;
-const brand = href => `<a class="brand" href="${href}" aria-label="${esc(p.siteName)} — home">${icon('code-xml')}<span>${esc(p.siteName)}</span></a>`;
+const brand = (href, volcano = false) => `<a class="brand" href="${href}" aria-label="${esc(p.siteName)} — home">${volcano ? '<img class="brand-mark" src="images/apple-touch-icon-avachinsky-v1.png" width="28" height="28" alt="">' : icon('code-xml')}<span>${esc(p.siteName)}</span></a>`;
 const contact = (c, cls = '', prefix = '', iconOnly = false) => {
   if (c.addresses || c.links) {
     const kind = c.addresses ? 'emails' : 'profiles';
@@ -76,7 +76,7 @@ const education = e => `<article class="education-card">
 </article>`;
 
 const home = `${head(`${name} — ${p.role}`)}
-<header class="site-header"><div class="header-inner shell">${brand('#about')}
+<header class="site-header"><div class="header-inner shell">${brand('#about', true)}
   <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">${icon('menu', 'menu-open')}${icon('x', 'menu-close')}</button>
   <nav class="site-nav" id="main-nav" aria-label="Main navigation">${p.navigation.map(n => `<a href="#${n.id}">${n.label}</a>`).join('')}</nav>
 </div></header>
@@ -89,7 +89,6 @@ const home = `${head(`${name} — ${p.role}`)}
     <figure class="hero-figure">
       <a class="photo-trigger" href="${esc(p.hero.image)}" aria-label="View full photo of ${esc(p.hero.title)}">
         <img class="hero-photo" src="${esc(p.hero.image)}" width="${p.hero.width}" height="${p.hero.height}" alt="${esc(p.hero.alt)}" fetchpriority="high">
-        <span class="photo-expand" aria-hidden="true">${icon('expand')}<span>View photo</span></span>
       </a>
       <figcaption class="photo-caption"><div><span class="photo-title">${esc(p.hero.title)}</span><span class="photo-location">${esc(p.hero.location)}</span></div><span class="photo-credit">${icon('image')}${esc(p.hero.credit)}</span></figcaption>
     </figure>
