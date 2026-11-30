@@ -21,11 +21,11 @@ const contact = (c, cls = '', prefix = '', iconOnly = false) => {
     const label = c.addresses ? 'Email addresses' : 'More profiles';
     const id = `${iconOnly ? 'footer' : 'hero'}-${kind}`;
     const options = c.addresses
-      ? c.addresses.map(a => `<a class="email-option" href="mailto:${esc(a.address)}"><span class="email-audience">${esc(a.audience)}</span><span class="email-address">${esc(a.address)}</span></a>`).join('')
+      ? c.addresses.map(a => `<div class="email-row"><a class="email-option" href="mailto:${esc(a.address)}"><span class="email-audience">${esc(a.audience)}</span><span class="email-address">${esc(a.address)}</span></a><button class="email-copy" type="button" data-email="${esc(a.address)}" aria-label="Copy ${esc(a.address)}" title="Copy email address" hidden>${icon('copy', 'copy-symbol')}${icon('check', 'copied-symbol')}</button></div>`).join('')
       : c.links.map(link => `<a class="profile-option" href="${esc(link.href)}"${external(link.href)} aria-label="${esc(link.label)} (opens in a new tab)" title="Opens in a new tab">${icon(link.icon, 'profile-mark')}<span>${esc(link.label)}</span></a>`).join('');
     return `<details class="contact-menu ${c.addresses ? 'contact-email' : 'contact-profiles'}${iconOnly ? ' footer-email' : ''}">
       <summary class="${cls}" aria-controls="${id}"${iconOnly || c.links ? ` aria-label="${label}"` : ''}${iconOnly ? ` title="${label}"` : ''}>${c.icon ? icon(c.icon) : ''}${iconOnly ? '' : `<span>${esc(c.label)}</span>${icon('nav-arrow-down', 'menu-caret')}`}</summary>
-      <div class="contact-options ${c.addresses ? 'email-options' : 'profile-options'}" id="${id}" role="group" aria-label="${label}">${options}</div>
+      <div class="contact-options ${c.addresses ? 'email-options' : 'profile-options'}" id="${id}" role="group" aria-label="${label}">${options}${c.addresses ? '<p class="email-copy-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>' : ''}</div>
     </details>`;
   }
   return `<a class="${cls}" href="${/^https?:|^mailto:/.test(c.href) ? esc(c.href) : prefix + esc(c.href)}"${external(c.href)}${iconOnly ? ` aria-label="${esc(c.label)}" title="${esc(c.label)}"` : ''}>${icon(c.icon)}${iconOnly ? '' : `<span>${esc(c.label)}</span>`}</a>`;
@@ -47,7 +47,11 @@ const head = (title, prefix = '', description = p.introduction) => `<!doctype ht
 <meta name="twitter:description" content="${esc(p.social.description)}"><meta name="twitter:image" content="${esc(new URL(p.social.image, p.siteUrl).href)}">
 <meta name="twitter:image:alt" content="${esc(p.social.imageAlt)}">
 ${p.noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
-<title>${esc(title)}</title><link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml">
+<title>${esc(title)}</title>
+<link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="${prefix}images/favicon-avachinsky-v1-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="${prefix}images/favicon-avachinsky-v1-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${prefix}images/apple-touch-icon-avachinsky-v1.png" sizes="180x180">
 <link rel="preload" href="${prefix}assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="${prefix}css/site.css"><script src="${prefix}js/site.js" defer></script>
 </head><body><a class="skip-link" href="#main">Skip to content</a>`;
@@ -111,7 +115,7 @@ writeFileSync(`${root}index.html`, home);
 // Root remains compatible with branch-based Pages. dist/ excludes source files.
 rmSync(`${root}dist`, { recursive: true, force: true });
 mkdirSync(`${root}dist`);
-for (const path of ['index.html', '.nojekyll', 'css', 'js', 'assets', 'images']) {
+for (const path of ['index.html', 'favicon.ico', '.nojekyll', 'css', 'js', 'assets', 'images']) {
   cpSync(`${root}${path}`, `${root}dist/${path}`, { recursive: true });
 }
 console.log('Built personal portfolio. Static output: dist/');

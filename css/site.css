@@ -68,11 +68,21 @@ h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.6px; font-weight: 600;
 .button .menu-caret { width: 12px; height: 12px; margin-left: -3px; transition: transform var(--transition); }
 .contact-menu[open] .menu-caret { transform: rotate(180deg); }
 .contact-options { position: absolute; top: calc(100% + 9px); left: 0; z-index: 30; width: min(280px, calc(100vw - 36px)); padding: 6px; border: 1px solid #55564f; border-radius: 10px; background: #252627; box-shadow: 0 12px 32px #0007; }
-.email-option { display: flex; flex-direction: column; gap: 4px; min-height: 64px; padding: 10px 12px; border-radius: 5px; }
-.email-option + .email-option { border-top: 1px solid var(--line); }
+.email-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+.email-row + .email-row { border-top: 1px solid var(--line); }
+.email-option { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 64px; padding: 10px 8px; border-radius: 5px; }
 .email-option:hover, .email-option:focus-visible { background: #343532; }
 .email-audience { font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
 .email-address { font-size: 14px; line-height: 1.5; white-space: nowrap; }
+.email-copy { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); }
+.email-copy[hidden] { display: none; }
+.email-copy .icon { width: 17px; height: 17px; }
+.email-copy:hover, .email-copy:focus-visible { background: #343532; color: var(--text); }
+.email-copy:focus-visible { outline-offset: -2px; }
+.email-copy .copied-symbol, .email-copy[data-copied] .copy-symbol { display: none; }
+.email-copy[data-copied] .copied-symbol { display: block; }
+.email-copy[data-copied] { color: var(--accent); background: #343532; }
+.email-copy-status { min-height: 18px; margin: 4px 8px 2px; color: var(--accent); font-size: 12px; line-height: 1.5; }
 .profile-options { left: auto; right: 0; width: 224px; }
 .profile-option { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border-radius: 5px; font-size: 14px; }
 .profile-option + .profile-option { border-top: 1px solid var(--line); }

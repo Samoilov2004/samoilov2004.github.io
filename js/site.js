@@ -89,6 +89,51 @@ document.addEventListener('click', event => {
   }
 });
 
+// Copy only after an explicit click; mailto links also work without JavaScript.
+if (window.isSecureContext && navigator.clipboard?.writeText) {
+  for (const picker of document.querySelectorAll('.contact-email')) {
+    const buttons = [...picker.querySelectorAll('.email-copy')];
+    const status = picker.querySelector('.email-copy-status');
+    let busy = false;
+    let feedbackTimer;
+    const clearFeedback = () => {
+      clearTimeout(feedbackTimer);
+      status.textContent = '';
+      for (const button of buttons) {
+        delete button.dataset.copied;
+        button.title = 'Copy email address';
+      }
+    };
+    status.hidden = false;
+    picker.addEventListener('toggle', () => { if (!picker.open) clearFeedback(); });
+    for (const button of buttons) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        clearFeedback();
+        button.setAttribute('aria-busy', 'true');
+        try {
+          await navigator.clipboard.writeText(button.dataset.email);
+          if (picker.open) {
+            button.dataset.copied = '';
+            button.title = 'Copied!';
+            status.textContent = 'Copied to clipboard';
+            feedbackTimer = setTimeout(clearFeedback, 2500);
+          }
+        } catch {
+          if (picker.open) {
+            status.textContent = 'Couldn’t copy. Select the address to copy it manually.';
+          }
+        } finally {
+          busy = false;
+          button.removeAttribute('aria-busy');
+        }
+      });
+    }
+  }
+}
+
 // Keep the direct image link as a fallback when modal dialogs are unavailable.
 const photoTrigger = document.querySelector('.photo-trigger');
 const photoViewer = document.querySelector('#photo-viewer');
