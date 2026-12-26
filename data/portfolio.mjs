@@ -65,6 +65,7 @@ export const portfolio = {
         },
         {
           "audience": "International",
+          "shortAudience": "Intl",
           "address": "kryiska9@gmail.com"
         }
       ]

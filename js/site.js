@@ -99,10 +99,8 @@ if (window.isSecureContext && navigator.clipboard?.writeText) {
     const clearFeedback = () => {
       clearTimeout(feedbackTimer);
       status.textContent = '';
-      for (const button of buttons) {
-        delete button.dataset.copied;
-        button.title = 'Copy email address';
-      }
+      delete status.dataset.error;
+      for (const button of buttons) delete button.dataset.copied;
     };
     status.hidden = false;
     picker.addEventListener('toggle', () => { if (!picker.open) clearFeedback(); });
@@ -117,12 +115,12 @@ if (window.isSecureContext && navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(button.dataset.email);
           if (picker.open) {
             button.dataset.copied = '';
-            button.title = 'Copied!';
-            status.textContent = 'Copied to clipboard';
-            feedbackTimer = setTimeout(clearFeedback, 2500);
+            status.textContent = 'Copied';
+            feedbackTimer = setTimeout(clearFeedback, 1800);
           }
         } catch {
           if (picker.open) {
+            status.dataset.error = '';
             status.textContent = 'Couldn’t copy. Select the address to copy it manually.';
           }
         } finally {
