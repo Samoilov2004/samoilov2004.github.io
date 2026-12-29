@@ -101,8 +101,8 @@ const home = `${head(`${name} — ${p.role}`)}
     <section class="experience" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">Experience</h2><ol class="jobs">${p.experience.map(experience).join('')}</ol></section>
     <section class="education" id="education" aria-labelledby="education-title"><h2 id="education-title">Education</h2><ol class="education-list">${p.education.map(education).join('')}</ol></section>
   </div>
-  <section class="tools-section section-rule" aria-labelledby="tools-title"><h2 id="tools-title">Tools &amp; technologies</h2>
-    <div class="tool-groups">${p.toolGroups.map(group => `<div class="tool-group"><h3 id="tools-${esc(group.id)}">${esc(group.label)}</h3><ul class="tools-list" aria-labelledby="tools-${esc(group.id)}">${group.tools.map(t => `<li>${t.image ? `<img class="icon tool-image" src="${esc(t.image)}" width="18" height="18" alt="" aria-hidden="true">` : icon(t.icon)}<span>${esc(t.name)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+  <section class="tools-section section-rule" aria-labelledby="tools-title"><h2 id="tools-title">Tools <span>&amp;</span> technologies</h2>
+    <div class="tool-groups">${p.toolGroups.map(group => `<div class="tool-group"><h3 id="tools-${esc(group.id)}">${esc(group.label)}</h3><ul class="tools-list" aria-labelledby="tools-${esc(group.id)}">${group.tools.map(t => `<li data-tool="${esc(t.name)}">${t.image ? `<img class="icon tool-image" src="${esc(t.image)}" width="18" height="18" alt="" aria-hidden="true">` : icon(t.icon)}<span>${esc(t.name)}</span></li>`).join('')}</ul></div>`).join('')}</div>
   </section>
 </main>${footer}
 <dialog class="photo-dialog" id="photo-viewer" aria-labelledby="photo-viewer-title" aria-describedby="photo-viewer-credit">
