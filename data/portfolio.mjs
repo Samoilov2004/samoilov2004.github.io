@@ -10,13 +10,13 @@ export const portfolio = {
   "role": "Machine Learning Engineer",
   "social": {
     "role": "ML Engineer",
-    "description": "Recommender systems, Trust & Safety, and applied machine learning.",
+    "description": "ML engineer working on recommendations at VK. Previously at Yandex Search.",
     "image": "images/social-card-v1.jpg",
     "imageAlt": "Mikhail Samoilov — ML Engineer, with his photograph of Avachinsky volcano in Kamchatka",
     "width": 1200,
     "height": 630
   },
-  "introduction": "I build applied machine learning systems, with experience in Trust & Safety and a focus on recommender systems.",
+  "introduction": "I build recommender systems at VK. Before that, I was a data scientist at Yandex Search.",
   "hero": {
     "image": "images/avachinsky.webp",
     "width": 1448,
@@ -44,18 +44,18 @@ export const portfolio = {
       "id": "contact"
     }
   ],
-  "contacts": [
-    {
+  "contacts": {
+    "github": {
       "label": "GitHub",
       "icon": "brand:github",
       "href": "https://github.com/Samoilov2004"
     },
-    {
+    "telegram": {
       "label": "Telegram",
       "icon": "telegram",
       "href": "https://t.me/samoilov_ma"
     },
-    {
+    "email": {
       "label": "Email",
       "icon": "mail",
       "addresses": [
@@ -69,33 +69,26 @@ export const portfolio = {
           "address": "kryiska9@gmail.com"
         }
       ]
+    }
+  },
+  "profiles": [
+    {
+      "label": "Kaggle",
+      "href": "https://www.kaggle.com/samoilovmikhail"
     },
     {
-      "label": "More",
-      "footer": false,
-      "links": [
-        {
-          "label": "Kaggle",
-          "icon": "kaggle",
-          "href": "https://www.kaggle.com/samoilovmikhail"
-        },
-        {
-          "label": "LeetCode",
-          "icon": "leetcode",
-          "href": "https://leetcode.com/u/Cro-Magnon/"
-        },
-        {
-          "label": "Google Scholar",
-          "icon": "googlescholar",
-          "href": "https://scholar.google.com/citations?user=aFTmSyYAAAAJ&hl=ru"
-        }
-      ]
+      "label": "LeetCode",
+      "href": "https://leetcode.com/u/Cro-Magnon/"
+    },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=aFTmSyYAAAAJ&hl=ru"
     }
   ],
   "toolGroups": [
     {
       "id": "languages-engineering",
-      "label": "Languages & Engineering",
+      "label": "Languages & engineering",
       "tools": [
         { "name": "Python", "image": "assets/badges/python.svg" },
         { "name": "Java", "image": "assets/badges/java.svg" },
@@ -107,7 +100,7 @@ export const portfolio = {
     },
     {
       "id": "machine-learning",
-      "label": "Machine Learning",
+      "label": "Machine learning",
       "tools": [
         { "name": "PyTorch", "image": "assets/badges/pytorch.svg" },
         { "name": "CatBoost", "image": "assets/badges/catboost.svg" },
@@ -118,7 +111,7 @@ export const portfolio = {
     },
     {
       "id": "data-pipelines",
-      "label": "Data & Pipelines",
+      "label": "Data & pipelines",
       "tools": [
         { "name": "YTsaurus", "image": "assets/badges/ytsaurus.svg" },
         { "name": "Spark", "image": "assets/badges/spark.svg" },
@@ -135,7 +128,8 @@ export const portfolio = {
       "team": "Recommender Systems",
       "start": "Dec 2026",
       "end": "Present",
-      "icon": "brand:vk",
+      "logo": "assets/logos/vk.png",
+      "url": "https://vk.company/",
       "startDate": "2026-12",
       "current": true
     },
@@ -143,10 +137,11 @@ export const portfolio = {
       "role": "Data Scientist",
       "company": "Yandex",
       "team": "Trust & Safety",
-      "description": "Built ML models for cleaner, safer search — detecting spam and fraud, automating data labeling, and bringing experiments into production.",
+      "description": "I trained and deployed models to flag spam and fraud in search results. I also automated data labeling.",
       "start": "Feb 2025",
       "end": "Dec 2026",
-      "monogram": "Я",
+      "logo": "assets/logos/yandex.png",
+      "url": "https://ya.ru/",
       "startDate": "2025-02",
       "endDate": "2026-12"
     }
@@ -169,6 +164,7 @@ export const portfolio = {
       "institutions": [
         {
           "name": "MIPT",
+          "degreeLabel": "B.Sc. coursework",
           "program": "Biophysics",
           "dates": "2022 – 2024",
           "logo": "assets/logos/mipt.svg"
